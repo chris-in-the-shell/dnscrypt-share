@@ -1,0 +1,81 @@
+# Shareable dnscrypt-proxy example settings.
+# Copy these values into a target dnscrypt-proxy.toml.
+# Adjust paths and listen_addresses for the target OS and package manager.
+
+server_names = [
+  'dnscry.pt-seoul-ipv4',
+  'dnscry.pt-tokyo-ipv4',
+  'dnscry.pt-singapore-ipv4',
+  'saldns01-conoha-ipv4',
+  'saldns02-conoha-ipv4',
+  'saldns03-conoha-ipv4',
+  'scaleway-fr',
+  'scaleway-ams',
+  'plan9dns-nj',
+  'nwps.fi',
+]
+
+listen_addresses = ['127.0.0.1:53']
+max_clients = 250
+
+ipv4_servers = true
+ipv6_servers = false
+dnscrypt_servers = true
+doh_servers = false
+odoh_servers = false
+
+require_dnssec = true
+require_nolog = true
+require_nofilter = true
+disabled_server_names = []
+
+force_tcp = false
+http3 = false
+http3_probe = false
+
+timeout = 5000
+keepalive = 30
+cert_refresh_delay = 240
+
+bootstrap_resolvers = ['84.200.69.80:53', '84.200.70.40:53']
+ignore_system_dns = true
+netprobe_timeout = 60
+netprobe_address = '163.44.124.204:50443'
+
+block_ipv6 = false
+block_unqualified = true
+block_undelegated = true
+reject_ttl = 10
+
+cache = true
+cache_size = 4096
+cache_min_ttl = 2400
+cache_max_ttl = 86400
+cache_neg_min_ttl = 60
+cache_neg_max_ttl = 600
+
+[sources.public-resolvers]
+urls = [
+  'https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md',
+  'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md',
+]
+cache_file = '/var/cache/dnscrypt-proxy/public-resolvers.md'
+minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+refresh_delay = 73
+prefix = ''
+
+[sources.relays]
+urls = [
+  'https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/relays.md',
+  'https://download.dnscrypt.info/resolvers-list/v3/relays.md',
+]
+cache_file = '/var/cache/dnscrypt-proxy/relays.md'
+minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+refresh_delay = 73
+prefix = ''
+
+[anonymized_dns]
+skip_incompatible = true
+routes = [
+  { server_name='*', via=['anon-cs-tokyo', 'anon-cs-singapore', 'anon-tiarap', 'anon-cs-sydney', 'anon-dnswarden-swiss'] },
+]
